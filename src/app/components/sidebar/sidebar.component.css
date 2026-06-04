@@ -1,0 +1,274 @@
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+
+  width:240px;
+
+  height:100vh;
+
+  position:fixed;
+
+  top:0;
+  left:0;
+
+  background:linear-gradient(
+    180deg,
+    #2563eb,
+    #7c3aed
+  );
+
+  padding:20px;
+
+  box-sizing:border-box;
+
+  box-shadow:
+  5px 0 15px rgba(0,0,0,0.1);
+
+  z-index:1000;
+}
+
+/* Logo */
+
+.sidebar h2{
+
+  color:white;
+
+  text-align:center;
+
+  margin-bottom:40px;
+
+  font-size:30px;
+
+  font-weight:700;
+}
+
+/* Links */
+
+.sidebar a{
+
+  display:block;
+
+  color:white;
+
+  text-decoration:none;
+
+  padding:14px 18px;
+
+  margin-bottom:12px;
+
+  border-radius:12px;
+
+  font-size:17px;
+
+  transition:0.3s;
+}
+
+.sidebar a:hover{
+
+  background:rgba(255,255,255,0.15);
+
+  transform:translateX(5px);
+}
+
+/* Active Link */
+
+.sidebar a.active{
+
+  background:rgba(255,255,255,0.2);
+}
+
+/* =========================
+   CONTENT AREA
+========================= */
+
+.content{
+
+  margin-left:240px;
+
+  min-height:100vh;
+
+  padding:30px;
+
+  background:#f8fafc;
+}
+
+/* =========================
+   PAGE TITLE
+========================= */
+
+.page-title{
+
+  text-align:center;
+
+  font-size:2.8rem;
+
+  font-weight:700;
+
+  color:#2563eb;
+
+  margin-bottom:10px;
+}
+
+.page-subtitle{
+
+  text-align:center;
+
+  color:#64748b;
+
+  margin-bottom:40px;
+
+  font-size:17px;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.profile-grid,
+.skill-grid,
+.career-grid,
+.roadmap-grid{
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(320px,1fr));
+
+  gap:25px;
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.profile-card,
+.skill-card,
+.career-card,
+.roadmap-card{
+
+  background:white;
+
+  padding:25px;
+
+  border-radius:20px;
+
+  border:1px solid #e2e8f0;
+
+  box-shadow:
+  0 8px 20px rgba(0,0,0,0.06);
+
+  transition:0.3s;
+}
+
+.profile-card:hover,
+.skill-card:hover,
+.career-card:hover,
+.roadmap-card:hover{
+
+  transform:translateY(-5px);
+}
+
+.profile-card h2,
+.skill-card h2,
+.career-card h2,
+.roadmap-card h2{
+
+  color:#2563eb;
+
+  margin-bottom:15px;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+input,
+select{
+
+  width:100%;
+
+  padding:12px;
+
+  margin-top:10px;
+
+  margin-bottom:10px;
+
+  border:1px solid #cbd5e1;
+
+  border-radius:10px;
+
+  font-size:15px;
+
+  outline:none;
+}
+
+input:focus,
+select:focus{
+
+  border-color:#2563eb;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.generate-btn{
+
+  width:100%;
+
+  padding:14px;
+
+  margin-top:15px;
+
+  border:none;
+
+  border-radius:12px;
+
+  background:#2563eb;
+
+  color:white;
+
+  font-size:16px;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+.generate-btn:hover{
+
+  background:#1d4ed8;
+}
+
+/* =========================
+   FULL WIDTH CARD
+========================= */
+
+.full-width{
+
+  grid-column:1/-1;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+  .sidebar{
+
+    width:100%;
+
+    height:auto;
+
+    position:relative;
+  }
+
+  .content{
+
+    margin-left:0;
+  }
+
+}

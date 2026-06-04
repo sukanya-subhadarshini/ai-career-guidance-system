@@ -1,0 +1,126 @@
+<app-sidebar></app-sidebar>
+<div class="skill-container">
+
+  <h1 class="page-title">
+    🧠 AI Skill Analysis
+  </h1>
+
+  <p class="page-subtitle">
+    Analyze your skills and discover opportunities for growth.
+  </p>
+
+  <div class="skill-card full-width">
+
+    <h2>📌 Select Your Skill</h2>
+
+    <select [(ngModel)]="selectedSkill">
+
+      <option value="">
+        --- Select Skill ---
+      </option>
+
+      <option>Python</option>
+      <option>Java</option>
+      <option>Angular</option>
+      <option>AI / ML</option>
+
+    </select>
+
+    <button
+      class="analyze-btn"
+      (click)="analyzeSkill()">
+
+      🚀 Analyze Skill
+
+    </button>
+
+  </div>
+
+  <div *ngIf="showResult">
+
+    <p class="ai-badge">
+
+      🤖 AI Confidence Score:
+      {{ confidenceScore }}
+
+    </p>
+
+    <div class="skill-grid">
+
+      <div class="skill-card">
+
+        <h2>📊 Skill Level</h2>
+
+        <h3>{{ skillLevel }}</h3>
+
+      </div>
+
+      <div class="skill-card">
+
+        <h2>💪 Strengths</h2>
+
+        <p>{{ strengths }}</p>
+
+      </div>
+
+      <div class="skill-card">
+
+        <h2>⚠ Areas to Improve</h2>
+
+        <p>{{ weaknesses }}</p>
+
+      </div>
+
+      <div class="skill-card">
+
+        <h2>🚀 Career Opportunities</h2>
+
+        <p>{{ opportunities }}</p>
+
+      </div>
+
+      <div class="skill-card full-width">
+
+        <h2>📚 Improvement Tips</h2>
+
+        <p>{{ improvementTips }}</p>
+
+      </div>
+
+      <div class="skill-card full-width">
+
+        <h2>🌟 AI Motivation</h2>
+
+        <p>
+
+          Every expert started as a beginner.
+
+          Your current skills already give you a strong foundation.
+
+        </p>
+
+        <p>
+
+          💪 Keep practicing.
+
+          <br>
+
+          📚 Keep learning.
+
+          <br>
+
+          🚀 Keep building projects.
+
+          <br>
+
+          🌟 Success follows consistency.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

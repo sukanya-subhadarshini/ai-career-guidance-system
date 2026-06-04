@@ -1,0 +1,256 @@
+<app-sidebar></app-sidebar>
+
+<div class="profile-container">
+
+  <h1 class="page-title">
+    👤 Student Career Profile
+  </h1>
+
+  <p class="page-subtitle">
+    Discover your strengths, understand your potential and build confidence for your future career.
+  </p>
+
+  <div class="profile-grid">
+
+    <!-- Personal Information -->
+
+    <div class="profile-card">
+
+      <h2>👤 Personal Information</h2>
+
+      <input
+        type="text"
+        placeholder="Enter Full Name"
+        [(ngModel)]="name">
+
+      <input
+        type="number"
+        placeholder="Enter Age"
+        [(ngModel)]="age">
+
+      <input
+        type="text"
+        placeholder="Enter City"
+        [(ngModel)]="city">
+
+    </div>
+
+    <!-- Academic Information -->
+
+    <div class="profile-card">
+
+      <h2>🎓 Academic Information</h2>
+
+      <select
+        [(ngModel)]="education"
+        (change)="onEducationChange()">
+
+        <option value="">
+          Select Education
+        </option>
+
+        <option>10th</option>
+        <option>12th</option>
+        <option>Diploma</option>
+        <option>BCA</option>
+        <option>B.Tech</option>
+        <option>B.Sc</option>
+        <option>MBA</option>
+
+      </select>
+
+      <!-- Stream Dropdown -->
+
+      <div *ngIf="education !== '10th'">
+
+        <select [(ngModel)]="stream">
+
+          <option value="">
+            Select Stream
+          </option>
+
+          <option
+            *ngFor="let s of streams"
+            [value]="s">
+
+            {{ s }}
+
+          </option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <!-- Strength -->
+
+    <div class="profile-card">
+
+      <h2>💪 Your Strength</h2>
+
+      <select [(ngModel)]="strength">
+
+        <option value="">
+          Select Strength
+        </option>
+
+        <option>Problem Solving</option>
+        <option>Communication</option>
+        <option>Leadership</option>
+        <option>Creativity</option>
+        <option>Research</option>
+
+      </select>
+
+    </div>
+
+    <!-- Personality -->
+
+    <div class="profile-card">
+
+      <h2>🌟 Personality Type</h2>
+
+      <select [(ngModel)]="personality">
+
+        <option value="">
+          Select Personality
+        </option>
+
+        <option>Analytical</option>
+        <option>Creative</option>
+        <option>Technical</option>
+        <option>Leadership</option>
+        <option>Research-Oriented</option>
+
+      </select>
+
+    </div>
+
+    <!-- AI Confidence Report -->
+
+    <div class="profile-card full-width">
+
+      <h2>🤖 AI Confidence Report</h2>
+
+      <p>
+        Get a personalized confidence report based on your education,
+        stream, strengths and personality.
+      </p>
+
+      <button
+        class="generate-btn"
+        (click)="generateProfileAdvice()">
+
+        🚀 Generate AI Report
+
+      </button>
+
+      <div *ngIf="aiMessage">
+
+        <div class="ai-report-box">
+
+          <h3>
+            🌟 Your Personalized Career Insight
+          </h3>
+
+          <p>
+            {{ aiMessage }}
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Profile Summary -->
+
+    <div class="profile-card full-width">
+
+      <h2>📋 Profile Summary</h2>
+
+      <p>
+        <strong>👤 Name:</strong>
+        {{ name || 'Not Provided' }}
+      </p>
+
+      <p>
+        <strong>🎓 Education:</strong>
+        {{ education || 'Not Selected' }}
+      </p>
+
+      <p *ngIf="stream">
+        <strong>📚 Stream:</strong>
+        {{ stream }}
+      </p>
+
+      <p>
+        <strong>💪 Strength:</strong>
+        {{ strength || 'Not Selected' }}
+      </p>
+
+      <p>
+        <strong>🌟 Personality:</strong>
+        {{ personality || 'Not Selected' }}
+      </p>
+
+    </div>
+
+    <!-- Motivation Card -->
+
+    <div class="profile-card full-width">
+
+      <h2>🌈 Motivation Corner</h2>
+
+      <p class="motivation-text">
+
+        Dear {{ name || 'Future Professional' }},
+
+      </p>
+
+      <p>
+
+        Success is not about being perfect.
+
+        Success is about learning, improving and moving forward.
+
+      </p>
+
+      <p>
+
+        Every expert was once a beginner.
+
+        Every professional once had doubts.
+
+      </p>
+
+      <p>
+
+        🚀 Learn consistently
+
+        <br>
+
+        📚 Build skills
+
+        <br>
+
+        💪 Believe in yourself
+
+        <br>
+
+        🌟 Never stop growing
+
+      </p>
+
+      <p>
+
+        Your future depends more on your efforts than your starting point.
+
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

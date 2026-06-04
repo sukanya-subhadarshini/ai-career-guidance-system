@@ -1,0 +1,365 @@
+<app-sidebar></app-sidebar>
+<div class="career-container">
+
+  <h1 class="page-title">
+    🎯 AI Career Recommendation
+  </h1>
+
+  <p class="page-subtitle">
+    Select your education, skills and interests to get personalized career guidance powered by AI.
+  </p>
+
+  <!-- INPUT SECTION -->
+
+  <div class="career-card full-width">
+
+    <h2>📝 Enter Your Details</h2>
+
+    <!-- Education -->
+
+    <select
+      [(ngModel)]="education"
+      (change)="onEducationChange()">
+
+      <option value="">
+        --- Select Education ---
+      </option>
+
+      <option>10th</option>
+      <option>12th</option>
+      <option>Diploma</option>
+      <option>BCA</option>
+      <option>B.Tech</option>
+      <option>B.Sc</option>
+      <option>MBA</option>
+
+    </select>
+
+    <!-- Stream -->
+
+    <div *ngIf="education !== '10th'">
+
+      <select [(ngModel)]="stream">
+
+        <option value="">
+          --- Select Stream ---
+        </option>
+
+        <option
+          *ngFor="let s of streams"
+          [value]="s">
+
+          {{ s }}
+
+        </option>
+
+      </select>
+
+    </div>
+
+    <!-- Skill -->
+
+    <select [(ngModel)]="selectedSkill">
+
+      <option value="">
+        --- Select Skill ---
+      </option>
+
+      <option>Java</option>
+      <option>Python</option>
+      <option>Angular</option>
+      <option>AI / ML</option>
+      <option>Web Development</option>
+      <option>Data Analysis</option>
+
+    </select>
+
+    <!-- Interest -->
+
+    <select [(ngModel)]="selectedInterest">
+
+      <option value="">
+        --- Select Interest ---
+      </option>
+
+      <option>Technology</option>
+      <option>Data Science</option>
+      <option>Artificial Intelligence</option>
+      <option>Cyber Security</option>
+      <option>Business</option>
+      <option>UI/UX Design</option>
+
+    </select>
+
+    <!-- Button -->
+
+    <button
+      class="generate-btn"
+      (click)="generateCareer()">
+
+      🚀 Generate Career Recommendation
+
+    </button>
+
+  </div>
+
+  <!-- RESULT SECTION -->
+
+  <div *ngIf="showResult">
+
+    <!-- AI Score -->
+
+    <p class="ai-badge">
+      🤖 AI Confidence Score:
+      {{ confidenceScore }}
+    </p>
+
+    <div class="career-grid">
+
+      <!-- Career -->
+
+      <div class="career-card">
+
+        <h2>🎯 Recommended Career</h2>
+
+        <h3>{{ recommendedCareer }}</h3>
+
+        <p>
+
+          {{ careerDescription }}
+
+        </p>
+
+      </div>
+
+      <!-- Salary -->
+
+      <div class="career-card">
+
+        <h2>💰 Salary Range</h2>
+
+        <h3>{{ salary }}</h3>
+
+        <p>
+
+          Salary may increase significantly with
+          experience, certifications and projects.
+
+        </p>
+
+      </div>
+
+      <!-- Future Scope -->
+
+      <div class="career-card">
+
+        <h2>📈 Future Scope</h2>
+
+        <h3>{{ futureScope }}</h3>
+
+        <p>
+
+          This career has excellent future demand
+          and strong growth opportunities worldwide.
+
+        </p>
+
+      </div>
+
+      <!-- Companies -->
+
+      <div class="career-card">
+
+        <h2>🏢 Top Companies Hiring</h2>
+
+        <ul>
+
+          <li *ngFor="let company of companies">
+
+            {{ company }}
+
+          </li>
+
+        </ul>
+
+      </div>
+
+      <!-- Why Career -->
+
+      <div class="career-card full-width">
+
+        <h2>🚀 Why This Career Matches You?</h2>
+
+        <p>
+
+          Based on your selected education,
+          stream, skill and interest,
+          this career path aligns strongly
+          with your profile.
+
+        </p>
+
+        <p>
+
+          AI analyzed your choices and identified
+          this as one of the most suitable options
+          for long-term growth.
+
+        </p>
+
+      </div>
+
+      <!-- Roadmap -->
+
+      <div class="career-card full-width">
+
+        <h2>📚 Learning Roadmap</h2>
+
+        <ul>
+
+          <li *ngFor="let step of roadmap">
+
+            ✔ {{ step }}
+
+          </li>
+
+        </ul>
+
+      </div>
+
+      <!-- Motivation -->
+
+      <div class="career-card full-width">
+
+        <h2>🌟 Personal Motivation</h2>
+
+        <p>
+
+          {{ motivationMessage }}
+
+        </p>
+
+        <p>
+
+          💪 Believe in your abilities.
+
+          <br>
+
+          📚 Learn something new every day.
+
+          <br>
+
+          🚀 Build practical projects.
+
+          <br>
+
+          🌟 Stay consistent and never give up.
+
+        </p>
+
+        <p>
+
+          Remember: Every successful professional
+          once started as a beginner.
+
+        </p>
+
+      </div>
+      <!-- Interest Over Salary -->
+
+<div class="career-card full-width">
+
+  <h2>❤️ Interest Over Salary</h2>
+
+  <p>
+    Salary is important, but it should never be the only reason
+    for choosing a career.
+  </p>
+
+  <p>
+    A career that matches your interests and strengths usually
+    leads to better performance, growth and happiness.
+  </p>
+
+  <p>
+    🚀 Don't leave your passion only because another field
+    currently offers a higher package.
+  </p>
+
+  <p>
+    When passion, skills and consistency come together,
+    success follows naturally.
+  </p>
+
+</div>
+
+<!-- Success Formula -->
+
+<div class="career-card full-width">
+
+  <h2>🎓 Student Success Formula</h2>
+
+  <div class="formula-grid">
+
+    <div class="formula-item">
+      📚 Learning
+    </div>
+
+    <div class="formula-item">
+      🛠 Skills
+    </div>
+
+    <div class="formula-item">
+      💻 Projects
+    </div>
+
+    <div class="formula-item">
+      🤝 Communication
+    </div>
+
+    <div class="formula-item">
+      🚀 Consistency
+    </div>
+
+  </div>
+
+  <p class="formula-note">
+    Success = Knowledge + Skills + Projects + Confidence + Consistency
+  </p>
+
+</div>
+
+      <!-- AI Suggestion -->
+
+      <div class="career-card full-width">
+
+        <h2>🤖 AI Career Advice</h2>
+
+        <p>
+
+          Focus on building real-world skills,
+          creating projects and gaining practical experience.
+
+        </p>
+
+        <p>
+
+          Employers value skills, portfolios,
+          communication and problem-solving abilities.
+
+        </p>
+
+        <p>
+
+          Keep improving step-by-step and
+          opportunities will naturally follow.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
